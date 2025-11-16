@@ -1,0 +1,35 @@
+CREATE DATABASE IF NOT EXISTS tp8_db DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE tp8_db;
+
+-- Tabla Usuarios
+DROP TABLE IF EXISTS Usuarios;
+CREATE TABLE Usuarios (
+  id INT NOT NULL AUTO_INCREMENT,
+  nombre VARCHAR(255) NULL,
+  apellido VARCHAR(255) NULL,
+  email VARCHAR(255) NULL,
+  password VARCHAR(255) NULL,
+  Rol VARCHAR(255) NULL,
+  PRIMARY KEY (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Tabla Productos
+DROP TABLE IF EXISTS Productos;
+CREATE TABLE Productos (
+  id INT NOT NULL AUTO_INCREMENT,
+  nombre VARCHAR(255) NULL,
+  descripcion VARCHAR(255) NULL,
+  precio INT NULL,
+  stock INT NULL,
+  PRIMARY KEY (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Tabla Estudios
+DROP TABLE IF EXISTS Estudios;
+CREATE TABLE Estudios (
+  id INT NOT NULL AUTO_INCREMENT,
+  titulo VARCHAR(255) NULL,
+  descripcion VARCHAR(255) NULL,
+  fecha DATE NULL,
+  PRIMARY KEY (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

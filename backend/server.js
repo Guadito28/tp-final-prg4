@@ -1,0 +1,15 @@
+require('dotenv').config();
+const express = require('express');
+const cors = require('cors');
+const bodyParser = require('body-parser');
+const app = express();
+app.use(cors());
+app.use(bodyParser.json());
+const usuariosRouter = require('./src/routes/usuarios.js');
+const productosRouter = require('./src/routes/productos.js');
+const estudiosRouter = require('./src/routes/estudios.js');
+app.use('/api/usuarios', usuariosRouter);
+app.use('/api/productos', productosRouter);
+app.use('/api/estudios', estudiosRouter);
+const PORT = process.env.PORT || 3001;
+app.listen(PORT, () => { console.log(Server running on port ${PORT}); });
